@@ -101,18 +101,74 @@
       border-radius: 15px;
       touch-action: none;
       user-select: none;
+      overflow: hidden;
     }
 
     .cell {
       aspect-ratio: 1;
       background: #382c46;
       border-radius: 9px;
+    }
+
+    /* Taşların bulunduğu animasyon katmanı */
+    .tile-layer {
+      position: absolute;
+      inset: 9px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    .tile {
       display: flex;
       justify-content: center;
       align-items: center;
+      border-radius: 9px;
       font-size: clamp(21px, 7vw, 32px);
       font-weight: bold;
-      color: #fff;
+      color: white;
+
+      transform: translate(0, 0) scale(1);
+      transition: transform 160ms ease;
+      will-change: transform;
+    }
+
+    /* Yeni taş animasyonu */
+    .tile.new {
+      animation: appear 180ms ease-out;
+    }
+
+    /* Birleşme animasyonu */
+    .tile.merged {
+      animation: merge 220ms ease-out;
+    }
+
+    @keyframes appear {
+      0% {
+        transform: scale(0.2);
+        opacity: 0;
+      }
+      75% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes merge {
+      0% {
+        transform: scale(0.65);
+      }
+      65% {
+        transform: scale(1.18);
+      }
+      100% {
+        transform: scale(1);
+      }
     }
 
     .v2 { background: #eee4da; color: #51465b; }
@@ -156,18 +212,9 @@
       background: #9333ea;
     }
 
-    .up {
-      grid-column: 2;
-    }
-
-    .left {
-      grid-column: 1;
-    }
-
-    .down {
-      grid-column: 2;
-    }
-
+    .up { grid-column: 2; }
+    .left { grid-column: 1; }
+    .down { grid-column: 2; }
     .right {
       grid-column: 3;
       grid-row: 2;
@@ -238,11 +285,13 @@
     </div>
 
     <div class="board" id="board">
+
       <div class="overlay" id="overlay">
         <h2 id="overlayTitle">Oyun Bitti!</h2>
         <p id="overlayText">Tekrar dene!</p>
         <button id="overlayButton">Yeniden Başla</button>
       </div>
+
     </div>
 
     <div class="message" id="message"></div>
@@ -277,22 +326,47 @@
     let gameOver = false;
     let won = false;
     let keepPlaying = false;
+    let nextId = 1;
+    let animating = false;
+
+    let tileLayer;
 
     bestElement.textContent = best;
 
+    // Oyun alanını hazırla
+    function createBoard() {
+      boardElement.querySelectorAll(".cell, .tile-layer").forEach(el => el.remove());
+
+      for (let i = 0; i < 16; i++) {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        boardElement.insertBefore(cell, overlay);
+      }
+
+      tileLayer = document.createElement("div");
+      tileLayer.className = "tile-layer";
+      boardElement.insertBefore(tileLayer, overlay);
+    }
+
     function startGame() {
-      board = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+      board = Array.from({ length: 4 }, () => [null, null, null, null]);
+
       score = 0;
       gameOver = false;
       won = false;
       keepPlaying = false;
+      animating = false;
+      nextId = 1;
 
       overlay.style.display = "none";
       messageElement.textContent = "";
 
+      tileLayer.innerHTML = "";
+
       addTile();
       addTile();
-      drawBoard();
+
+      drawBoard(false);
     }
 
     function addTile() {
@@ -300,86 +374,178 @@
 
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
-          if (board[r][c] === 0) {
+          if (board[r][c] === null) {
             empty.push({ r, c });
           }
         }
       }
 
-      if (empty.length === 0) return;
+      if (empty.length === 0) return null;
 
       const spot = empty[Math.floor(Math.random() * empty.length)];
-      board[spot.r][spot.c] = Math.random() < 0.9 ? 2 : 4;
+
+      const tile = {
+        id: nextId++,
+        value: Math.random() < 0.9 ? 2 : 4
+      };
+
+      board[spot.r][spot.c] = tile;
+
+      return tile.id;
     }
 
-    function drawBoard() {
-      boardElement.querySelectorAll(".cell").forEach(cell => cell.remove());
+    // Taşları çiz ve hareket animasyonlarını uygula
+    function drawBoard(animate = true, newId = null, mergedIds = []) {
+      const oldPositions = new Map();
+
+      if (animate) {
+        tileLayer.querySelectorAll(".tile").forEach(element => {
+          oldPositions.set(
+            Number(element.dataset.id),
+            element.getBoundingClientRect()
+          );
+        });
+      }
+
+      const existing = new Map();
+
+      tileLayer.querySelectorAll(".tile").forEach(element => {
+        existing.set(Number(element.dataset.id), element);
+      });
+
+      const activeIds = new Set();
 
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
-          const value = board[r][c];
-          const cell = document.createElement("div");
+          const tile = board[r][c];
 
-          cell.className = "cell";
+          if (!tile) continue;
 
-          if (value !== 0) {
-            cell.textContent = value;
-            cell.classList.add("v" + value);
+          activeIds.add(tile.id);
+
+          let element = existing.get(tile.id);
+
+          const isNew = !element;
+
+          if (!element) {
+            element = document.createElement("div");
+            element.className = "tile";
+            element.dataset.id = tile.id;
+            tileLayer.appendChild(element);
           }
 
-          boardElement.appendChild(cell);
+          element.textContent = tile.value;
+
+          element.className = "tile v" + tile.value;
+          element.style.gridRow = r + 1;
+          element.style.gridColumn = c + 1;
+
+          if (mergedIds.includes(tile.id)) {
+            element.classList.add("merged");
+          } else if (tile.id === newId || isNew) {
+            element.classList.add("new");
+          }
+
+          // Eski konumdan yeni konuma kaydır
+          if (animate && oldPositions.has(tile.id)) {
+            const oldRect = oldPositions.get(tile.id);
+
+            element.style.transition = "none";
+            element.style.transform =
+              `translate(${oldRect.left - element.getBoundingClientRect().left}px, ${oldRect.top - element.getBoundingClientRect().top}px)`;
+          } else {
+            element.style.transform = "translate(0, 0)";
+          }
         }
+      }
+
+      // Artık bulunmayan taşları kaldır
+      existing.forEach((element, id) => {
+        if (!activeIds.has(id)) {
+          element.remove();
+        }
+      });
+
+      // Tarayıcıya ilk konumları uygulat
+      if (animate) {
+        void tileLayer.offsetWidth;
+
+        requestAnimationFrame(() => {
+          tileLayer.querySelectorAll(".tile").forEach(element => {
+            element.style.transition = "transform 160ms ease";
+            element.style.transform = "translate(0, 0)";
+          });
+        });
       }
 
       scoreElement.textContent = score;
       bestElement.textContent = best;
     }
 
+    function getLineCoordinates(direction, index) {
+      const coords = [];
+
+      for (let j = 0; j < 4; j++) {
+        if (direction === "left") coords.push({ r: index, c: j });
+        if (direction === "right") coords.push({ r: index, c: 3 - j });
+        if (direction === "up") coords.push({ r: j, c: index });
+        if (direction === "down") coords.push({ r: 3 - j, c: index });
+      }
+
+      return coords;
+    }
+
     function move(direction) {
-      if (gameOver || (won && !keepPlaying)) return;
+      if (gameOver || (won && !keepPlaying) || animating) return;
 
       let moved = false;
+      const mergedIds = [];
 
       for (let i = 0; i < 4; i++) {
-        let line = [];
+        const coords = getLineCoordinates(direction, i);
 
-        for (let j = 0; j < 4; j++) {
-          if (direction === "left") line.push(board[i][j]);
-          if (direction === "right") line.push(board[i][3 - j]);
-          if (direction === "up") line.push(board[j][i]);
-          if (direction === "down") line.push(board[3 - j][i]);
-        }
+        let line = coords.map(({ r, c }) => board[r][c]);
 
         const original = [...line];
 
-        line = line.filter(value => value !== 0);
+        line = line.filter(tile => tile !== null);
 
-        for (let j = 0; j < line.length - 1; j++) {
-          if (line[j] === line[j + 1]) {
-            line[j] *= 2;
-            score += line[j];
-            line.splice(j + 1, 1);
+        const result = [];
+
+        for (let j = 0; j < line.length; j++) {
+          if (
+            j < line.length - 1 &&
+            line[j].value === line[j + 1].value
+          ) {
+            const newValue = line[j].value * 2;
+
+            score += newValue;
+
+            const mergedTile = {
+              id: nextId++,
+              value: newValue
+            };
+
+            result.push(mergedTile);
+            mergedIds.push(mergedTile.id);
+
+            j++;
+          } else {
+            result.push(line[j]);
           }
         }
 
-        while (line.length < 4) line.push(0);
-
-        if (direction === "right" || direction === "down") {
-          line.reverse();
+        while (result.length < 4) {
+          result.push(null);
         }
 
         for (let j = 0; j < 4; j++) {
-          let r = direction === "left" || direction === "right" ? i : j;
-          let c = direction === "left" || direction === "right" ? j : i;
-
-          if (direction === "down") r = 3 - j;
-          if (direction === "right") c = j;
-
-          if (board[r][c] !== line[j]) {
+          if (original[j] !== result[j]) {
             moved = true;
           }
 
-          board[r][c] = line[j];
+          const { r, c } = coords[j];
+          board[r][c] = result[j];
         }
       }
 
@@ -390,28 +556,49 @@
         localStorage.setItem("dp2048Best", best);
       }
 
-      addTile();
-      drawBoard();
+      // Yeni taş ekle
+      const newId = addTile();
 
-      if (!won && board.some(row => row.includes(2048))) {
-        won = true;
-        showOverlay("Tebrikler!", "2048 sayısına ulaştın!", "Devam Et");
-        return;
-      }
+      animating = true;
 
-      if (!canMove()) {
-        gameOver = true;
-        showOverlay("Oyun Bitti!", "Yapılabilecek hamle kalmadı.", "Tekrar Oyna");
-      }
+      drawBoard(true, newId, mergedIds);
+
+      setTimeout(() => {
+        animating = false;
+
+        if (!won && board.some(row =>
+          row.some(tile => tile && tile.value === 2048)
+        )) {
+          won = true;
+          showOverlay("Tebrikler!", "2048 sayısına ulaştın!", "Devam Et");
+          return;
+        }
+
+        if (!canMove()) {
+          gameOver = true;
+          showOverlay("Oyun Bitti!", "Yapılabilecek hamle kalmadı.", "Tekrar Oyna");
+        }
+      }, 190);
     }
 
     function canMove() {
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
-          if (board[r][c] === 0) return true;
+          const current = board[r][c];
 
-          if (c < 3 && board[r][c] === board[r][c + 1]) return true;
-          if (r < 3 && board[r][c] === board[r + 1][c]) return true;
+          if (current === null) return true;
+
+          if (
+            c < 3 &&
+            board[r][c + 1] &&
+            current.value === board[r][c + 1].value
+          ) return true;
+
+          if (
+            r < 3 &&
+            board[r + 1][c] &&
+            current.value === board[r + 1][c].value
+          ) return true;
         }
       }
 
@@ -435,6 +622,7 @@
       }
     }
 
+    // Klavye kontrolleri
     document.addEventListener("keydown", function(event) {
       const keys = {
         ArrowUp: "up",
@@ -449,12 +637,14 @@
       }
     });
 
+    // Ekran butonları
     document.querySelectorAll(".controls button").forEach(button => {
       button.addEventListener("click", function() {
         move(button.dataset.direction);
       });
     });
 
+    // Telefon kaydırma kontrolleri
     let touchStartX = 0;
     let touchStartY = 0;
 
@@ -482,8 +672,10 @@
     document.getElementById("restart").addEventListener("click", startGame);
     overlayButton.addEventListener("click", handleOverlayButton);
 
+    createBoard();
     startGame();
   </script>
 
 </body>
   </html>
+        
