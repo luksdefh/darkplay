@@ -29,11 +29,14 @@ const noResults = document.getElementById("noResults");
 let selectedCategory = "all";
 
 function filterGames() {
-    const searchText = searchInput.value.toLowerCase().trim();
+    const searchText = searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : "";
+
     let visibleCount = 0;
 
     gameCards.forEach(card => {
-        const name = card.dataset.name.toLowerCase();
+        const name = (card.dataset.name || "").toLowerCase();
         const category = card.dataset.category;
 
         const matchesSearch = name.includes(searchText);
@@ -74,14 +77,12 @@ if (searchInput) {
     searchInput.addEventListener("input", filterGames);
 }
 
-// Oyunları aç
-/**
- * @param {string} game
- */
+// Oyun sayfaları
 function openGame(game) {
     const games = {
         snake: "games/snake.html",
-        "2048": "games/2048.html"
+        "2048": "games/2048.html",
+        zombie: "games/zombie.html"
     };
 
     if (games[game]) {
@@ -97,4 +98,4 @@ document.querySelectorAll("[data-game]").forEach(button => {
         openGame(button.dataset.game);
     });
 });
-
+                              
