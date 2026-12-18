@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080810">
+<title>Snake - DarkPlay</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080810;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 600px;
+    margin: 10px auto 35px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.back {
+    color: #c58aff;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+h1 span {
+    color: #a855f7;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.score {
+    display: flex;
+    justify-content: space-around;
+    background: #151522;
+    border: 1px solid #29263b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.score strong {
+    color: #bd83ff;
+    display: block;
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+#game {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+    background: #10101c;
+    border: 2px solid #9333ea;
+    border-radius: 10px;
+    display: block;
+    margin: auto;
+    touch-action: none;
+}
+
+.start {
+    background: #9333ea;
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 65px);
+    justify-content: center;
+    gap: 8px;
+    margin: 10px auto;
+}
+
+.controls button {
+    background: #20172f;
+    border: 1px solid #9333ea;
+    color: white;
+    font-size: 25px;
+    border-radius: 10px;
+    height: 55px;
+    touch-action: none;
+}
+
+.controls button:active {
+    background: #9333ea;
+}
+
+footer {
+    color: #666;
+    margin-top: 30px;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DARK<span>PLAY</span></div>
+    <a href="../index.html" class="back">← Geri dön</a>
+</header>
+
+<div class="container">
+
+    <h1>SNAKE <span>GAME</span></h1>
+    <p class="subtitle">Yemleri topla ve en yüksek skora ulaş!</p>
+
+    <div class="score">
+        <div>SKOR<strong id="score">0</strong></div>
+        <div>REKOR<strong id="best">0</strong></div>
+    </div>
+
+    <canvas id="game" width="400" height="400"></canvas>
+
+    <button class="start" id="start">OYUNU BAŞLAT</button>
+
+    <div class="controls">
+        <div></div>
+        <button data-dir="up">↑</button>
+        <div></div>
+
+        <button data-dir="left">←</button>
+        <button data-dir="down">↓</button>
+        <button data-dir="right">→</button>
+    </div>
+
+    <footer>© 2026 DARKPLAY</footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const size = 20;
+const total = 20;
+
+let snake;
+let food;
+let direction;
+let nextDirection;
+let score = 0;
+let best = Number(localStorage.getItem("snakeBest")) || 0;
+let running = false;
+let timer = null;
+
+const scoreText = document.getElementById("score");
+const bestText = document.getElementById("best");
+const startButton = document.getElementById("start");
+
+bestText.textContent = best;
+
+function resetGame() {
+    snake = [
+        {x: 10, y: 10},
+        {x: 9, y: 10},
+        {x: 8, y: 10}
+    ];
+
+    direction = {x: 1, y: 0};
+    nextDirection = {x: 1, y: 0};
+
+    score = 0;
+    scoreText.textContent = score;
+
+    createFood();
+    draw();
+}
+
+function createFood() {
+    do {
+        food = {
+            x: Math.floor(Math.random() * total),
+            y: Math.floor(Math.random() * total)
+        };
+    } while (
+        snake.some(part =>
+            part.x === food.x && part.y === food.y
+        )
+    );
+}
+
+function draw() {
+    ctx.fillStyle = "#10101c";
+    ctx.fillRect(0, 0, 400, 400);
+
+    ctx.strokeStyle = "#ffffff0b";
+
+    for (let i = 0; i <= 400; i += size) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 400);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(400, i);
+        ctx.stroke();
+    }
+
+    // Yem
+    ctx.fillStyle = "#ff4d85";
+    ctx.shadowColor = "#ff4d85";
+    ctx.shadowBlur = 15;
+
+    ctx.beginPath();
+    ctx.arc(
+        food.x * size + 10,
+        food.y * size + 10,
+        7, 0, Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    // Yılan
+    snake.forEach((part, index) => {
+        ctx.fillStyle = index === 0 ? "#c084fc" : "#9333ea";
+        ctx.shadowColor = "#a855f7";
+        ctx.shadowBlur = index === 0 ? 12 : 4;
+
+        ctx.beginPath();
+        ctx.roundRect(
+            part.x * size + 2,
+            part.y * size + 2,
+            size - 4,
+            size - 4,
+            5
+        );
+        ctx.fill();
+    });
+
+    ctx.shadowBlur = 0;
+}
+
+function move() {
+    direction = nextDirection;
+
+    const head = {
+        x: snake[0].x + direction.x,
+        y: snake[0].y + direction.y
+    };
+
+    const eating =
+        head.x === food.x && head.y === food.y;
+
+    const body = eating ? snake : snake.slice(0, -1);
+
+    if (
+        head.x < 0 ||
+        head.x >= total ||
+        head.y < 0 ||
+        head.y >= total ||
+        body.some(part =>
+            part.x === head.x && part.y === head.y
+        )
+    ) {
+        gameOver();
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (eating) {
+        score += 10;
+        scoreText.textContent = score;
+
+        if (score > best) {
+            best = score;
+            bestText.textContent = best;
+            localStorage.setItem("snakeBest", best);
+        }
+
+        createFood();
+    } else {
+        snake.pop();
+    }
+
+    draw();
+}
+
+function gameOver() {
+    running = false;
+    clearInterval(timer);
+    timer = null;
+
+    startButton.textContent = "TEKRAR OYNA";
+
+    draw();
+
+    ctx.fillStyle = "#000000bb";
+    ctx.fillRect(0, 0, 400, 400);
+
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+    ctx.font = "bold 30px Arial";
+    ctx.fillText("OYUN BİTTİ!", 200, 185);
+
+    ctx.font = "18px Arial";
+    ctx.fillText("Skor: " + score, 200, 220);
+}
+
+function startGame() {
+    clearInterval(timer);
+    resetGame();
+
+    running = true;
+    startButton.textContent = "YENİDEN BAŞLAT";
+
+    timer = setInterval(move, 130);
+}
+
+function changeDirection(dir) {
+    if (!running) return;
+
+    const directions = {
+        up: {x: 0, y: -1},
+        down: {x: 0, y: 1},
+        left: {x: -1, y: 0},
+        right: {x: 1, y: 0}
+    };
+
+    const selected = directions[dir];
+
+    if (
+        selected.x + direction.x === 0 &&
+        selected.y + direction.y === 0
+    ) return;
+
+    nextDirection = selected;
+}
+
+document.addEventListener("keydown", event => {
+    const keys = {
+        ArrowUp: "up",
+        ArrowDown: "down",
+        ArrowLeft: "left",
+        ArrowRight: "right"
+    };
+
+    if (keys[event.key]) {
+        event.preventDefault();
+        changeDirection(keys[event.key]);
+    }
+});
+
+document.querySelectorAll("[data-dir]").forEach(button => {
+    button.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        changeDirection(button.dataset.dir);
+    });
+});
+
+startButton.addEventListener("click", startGame);
+
+resetGame();
+</script>
+
+</body>
+</html>
+

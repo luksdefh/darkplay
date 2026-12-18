@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080810">
+    <meta name="description" content="DarkPlay - Ücretsiz mini oyun platformu">
+    <title>DarkPlay | Play Beyond</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">
+        <span class="logo-icon">D</span>
+        DARK<span class="logo-purple">PLAY</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+
+    <nav id="nav">
+        <a class="nav-active" href="#">Ana Sayfa</a>
+        <a href="#games">Oyunlar</a>
+        <a href="#categories">Kategoriler</a>
+    </nav>
+
+    <a href="#games" class="header-play">OYNA <span>↗</span></a>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-orb"></div>
+
+        <div class="hero-content">
+            <div class="hero-label">
+                <span class="live-dot"></span>
+                DARKPLAY ARCADE
+            </div>
+
+            <h1>
+                PLAY<br>
+                <span>BEYOND.</span>
+            </h1>
+
+            <p>
+                Sınırları unut. Oyununu seç, kendi rekorunu kır.
+                DarkPlay dünyasına hoş geldin.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#games" class="primary-btn">
+                    OYUNLARI KEŞFET <span>→</span>
+                </a>
+                <a href="#categories" class="secondary-btn">
+                    KATEGORİLER
+                </a>
+            </div>
+
+            <div class="hero-bottom-info">
+                <div class="hero-mini-stat">
+                    <strong>04</strong>
+                    <span>OYUN</span>
+                </div>
+                <div class="hero-mini-stat">
+                    <strong>05</strong>
+                    <span>KATEGORİ</span>
+                </div>
+                <div class="hero-mini-stat">
+                    <strong>∞</strong>
+                    <span>EĞLENCE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dekoratif oyun görseli -->
+        <div class="hero-visual">
+            <div class="visual-ring ring-1"></div>
+            <div class="visual-ring ring-2"></div>
+            <div class="visual-ring ring-3"></div>
+
+            <div class="hero-main-symbol">
+                <span>D</span>
+                <small>GAME ON</small>
+            </div>
+
+            <div class="floating-card float-2048">
+                <div class="float-tiles">
+                    <span>2</span>
+                    <span>4</span>
+                    <span>8</span>
+                    <span>16</span>
+                </div>
+                <small>PUZZLE</small>
+            </div>
+
+            <div class="floating-card float-snake">
+                <span>⌁</span>
+                <small>ARCADE</small>
+            </div>
+
+            <div class="floating-card float-race">
+                <span>RACE</span>
+                <small>SPEED</small>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span></span>
+            AŞAĞI KAYDIR
+        </div>
+    </section>
+
+    <!-- KATEGORİLER -->
+    <section class="categories section-wrap" id="categories">
+        <div class="section-heading">
+            <div>
+                <span class="section-kicker">01 — KEŞFET</span>
+                <h2>Bir kategori <span>seç.</span></h2>
+            </div>
+            <p>Tarzına uygun oyunu bul.</p>
+        </div>
+
+        <div class="category-list">
+            <button class="category active" data-category="all">Tümü</button>
+            <button class="category" data-category="arcade">Arcade</button>
+            <button class="category" data-category="race">Yarış</button>
+            <button class="category" data-category="puzzle">Zeka</button>
+            <button class="category" data-category="action">Aksiyon</button>
+            <button class="category" data-category="platform">Platform</button>
+        </div>
+    </section>
+
+    <!-- OYUNLAR -->
+    <section class="games section-wrap" id="games">
+
+        <div class="section-heading game-heading">
+            <div>
+                <span class="section-kicker">02 — GAME LIBRARY</span>
+                <h2>Oyun <span>kütüphanesi.</span></h2>
+            </div>
+            <div class="library-count">
+                <span class="count-dot"></span>
+                04 OYUN LİSTELENDİ
+            </div>
+        </div>
+
+        <div class="games-toolbar">
+            <p>Bir oyun seç ve hemen oynamaya başla.</p>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Oyun ara..."
+                    autocomplete="off"
+                >
+            </div>
+        </div>
+
+        <div class="game-grid" id="gameGrid">
+
+            <!-- SNAKE -->
+            <article class="game-card" data-category="arcade" data-name="snake">
+                <div class="game-cover cover-snake">
+                    <span class="cover-number">01</span>
+                    <span class="cover-category">ARCADE CLASSIC</span>
+
+                    <div class="snake-art">
+                        <div class="snake-line">
+                            <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="snake-head">
+                            <span></span>
+                        </div>
+                        <div class="snake-food"></div>
+                    </div>
+
+                    <div class="cover-bottom-title">SNAKE</div>
+                </div>
+
+                <div class="game-info">
+                    <div class="game-info-top">
+                        <div>
+                            <h3>Snake</h3>
+                            <p>Arcade · Klasik</p>
+                        </div>
+                        <span class="status-live">OYUNDA</span>
+                    </div>
+
+                    <button data-game="snake" class="game-play-btn">
+                        ŞİMDİ OYNA <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- 2048 -->
+            <article class="game-card" data-category="puzzle" data-name="2048">
+                <div class="game-cover cover-2048">
+                    <span class="cover-number">02</span>
+                    <span class="cover-category">BRAIN PUZZLE</span>
+
+                    <div class="puzzle-art">
+                        <div class="puzzle-tile tile-a">2</div>
+                        <div class="puzzle-tile tile-b">4</div>
+                        <div class="puzzle-tile tile-c">8</div>
+                        <div class="puzzle-tile tile-d">16</div>
+                        <div class="puzzle-tile tile-e">32</div>
+                        <div class="puzzle-tile tile-f">64</div>
+                    </div>
+
+                    <div class="cover-bottom-title">2048</div>
+                </div>
+
+                <div class="game-info">
+                    <div class="game-info-top">
+                        <div>
+                            <h3>2048</h3>
+                            <p>Zeka · Bulmaca</p>
+                        </div>
+                        <span class="status-live">OYUNDA</span>
+                    </div>
+
+                    <button data-game="2048" class="game-play-btn">
+                        ŞİMDİ OYNA <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- RACING -->
+            <article class="game-card" data-category="race" data-name="racing">
+                <div class="game-cover cover-racing">
+                    <span class="cover-number">03</span>
+                    <span class="cover-category">SPEED RACE</span>
+
+                    <div class="road">
+                        <div class="road-line"></div>
+                        <div class="race-car">
+                            <div class="car-window"></div>
+                            <div class="car-light"></div>
+                        </div>
+                    </div>
+
+                    <div class="cover-bottom-title">RACING</div>
+                </div>
+
+                <div class="game-info">
+                    <div class="game-info-top">
+                        <div>
+                            <h3>Racing</h3>
+                            <p>Yarış · Hız</p>
+                        </div>
+                        <span class="status-soon">YAKINDA</span>
+                    </div>
+
+                    <button data-game="racing" class="game-play-btn">
+                        YAKINDA <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- PLATFORMER -->
+            <article class="game-card" data-category="platform" data-name="platform">
+                <div class="game-cover cover-platform">
+                    <span class="cover-number">04</span>
+                    <span class="cover-category">PIXEL ADVENTURE</span>
+
+                    <div class="platform-art">
+                        <div class="pixel-moon"></div>
+                        <div class="pixel-cloud cloud-a"></div>
+                        <div class="pixel-cloud cloud-b"></div>
+                        <div class="pixel-ground"></div>
+                        <div class="pixel-player">
+                            <span></span>
+                        </div>
+                        <div class="pixel-platform"></div>
+                    </div>
+
+                    <div class="cover-bottom-title">ADVENTURE</div>
+                </div>
+
+                <div class="game-info">
+                    <div class="game-info-top">
+                        <div>
+                            <h3>Platformer</h3>
+                            <p>Platform · Macera</p>
+                        </div>
+                        <span class="status-soon">YAKINDA</span>
+                    </div>
+
+                    <button data-game="platform" class="game-play-btn">
+                        YAKINDA <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="no-results" id="noResults">
+            Aradığın oyun bulunamadı.
+        </p>
+    </section>
+
+    <!-- ALT BANNER -->
+    <section class="final-banner">
+        <div class="banner-decoration">D</div>
+        <div class="banner-content">
+            <span class="section-kicker">03 — YOUR GAME, YOUR RULES</span>
+            <h2>Rekorunu <span>kırmaya</span> hazır mısın?</h2>
+            <p>DarkPlay'de oyun bitmez.</p>
+        </div>
+        <a href="#games">OYUNLARA DÖN ↑</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="#" class="logo">
+        <span class="logo-icon">D</span>
+        DARK<span class="logo-purple">PLAY</span>
+    </a>
+    <p>© 2026 DARKPLAY — PLAY BEYOND.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
