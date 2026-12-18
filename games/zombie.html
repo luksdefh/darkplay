@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Zombie Survival | DarkPlay</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #0b0912;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.game {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+}
+
+.back {
+  display: block;
+  text-align: left;
+  color: #c084fc;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+h1 {
+  color: #a855f7;
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #999;
+  margin: 6px 0 15px;
+  font-size: 13px;
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat {
+  flex: 1;
+  background: #21182e;
+  border: 1px solid #543477;
+  border-radius: 10px;
+  padding: 9px;
+}
+
+.stat span {
+  display: block;
+  color: #c9a7ff;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.stat strong {
+  font-size: 19px;
+}
+
+.arena {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #7543a3;
+  border-radius: 13px;
+  background: #15101d;
+  box-shadow: 0 0 25px #7e22ce30;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: #0b0912dd;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.overlay h2 {
+  color: #c084fc;
+  font-size: 32px;
+}
+
+.overlay p {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.overlay button {
+  border: none;
+  background: #9333ea;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+/* MOBİL JOYSTICKLER */
+.mobile-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 17px;
+  gap: 20px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.control-label {
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.joystick {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #241b30;
+  border: 2px solid #7543a3;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+}
+
+.stick {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #9333ea;
+  border: 2px solid #c084fc;
+  position: absolute;
+  left: 36px;
+  top: 36px;
+  pointer-events: none;
+  box-shadow: 0 0 12px #9333ea80;
+}
+
+.aim-stick {
+  background: #6d28d9;
+  border-color: #e9d5ff;
+}
+
+.help {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+@media (min-width: 650px) {
+  .mobile-controls {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-controls {
+    gap: 10px;
+  }
+
+  .joystick {
+    width: 112px;
+    height: 112px;
+  }
+
+  .stick {
+    left: 30px;
+    top: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+  <a href="../index.html" class="back">← DarkPlay'e dön</a>
+
+  <h1>🧟 ZOMBIE SURVIVAL</h1>
+  <p class="subtitle">Hayatta kalabildiğin kadar hayatta kal!</p>
+
+  <div class="stats">
+    <div class="stat">
+      <span>SKOR</span>
+      <strong id="score">0</strong>
+    </div>
+    <div class="stat">
+      <span>SÜRE</span>
+      <strong id="time">0</strong>
+    </div>
+    <div class="stat">
+      <span>REKOR</span>
+      <strong id="best">0</strong>
+    </div>
+  </div>
+
+  <div class="arena">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <div class="overlay" id="overlay">
+      <h2 id="overlayTitle">ZOMBIE SURVIVAL</h2>
+      <p id="overlayText">Zombilerden kaç ve hayatta kal!</p>
+      <button id="startButton">OYUNA BAŞLA</button>
+    </div>
+  </div>
+
+  <!-- İKİ JOYSTICK -->
+  <div class="mobile-controls">
+
+    <div class="control-group">
+      <span class="control-label">HAREKET</span>
+      <div class="joystick" id="moveJoystick">
+        <div class="stick" id="moveStick"></div>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">NİŞAN / ATEŞ</span>
+      <div class="joystick" id="aimJoystick">
+        <div class="stick aim-stick" id="aimStick"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="help">
+    PC: WASD / yön tuşları ile hareket et. Sol tıkı basılı tutup
+    fareyi sürükleyerek nişan al, bırakınca ateş et.<br>
+    Telefon: Sol joystick ile hareket et. Sağ joystick ile nişan al,
+    bıraktığında ateş et.
+  </p>
+
+</main>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const scoreText = document.getElementById("score");
+const timeText = document.getElementById("time");
+const bestText = document.getElementById("best");
+
+const overlay = document.getElementById("overlay");
+const overlayTitle = document.getElementById("overlayTitle");
+const overlayText = document.getElementById("overlayText");
+const startButton = document.getElementById("startButton");
+
+const moveJoystick = document.getElementById("moveJoystick");
+const moveStick = document.getElementById("moveStick");
+
+const aimJoystick = document.getElementById("aimJoystick");
+const aimStick = document.getElementById("aimStick");
+
+const W = 800;
+const H = 600;
+
+let player;
+let zombies = [];
+let bullets = [];
+let particles = [];
+
+let score = 0;
+let best = Number(localStorage.getItem("dpZombieBest")) || 0;
+
+let running = false;
+let gameTime = 0;
+let spawnTimer = 0;
+let lastTime = 0;
+let animationId = null;
+
+let keys = {};
+
+// Hareket joystick değerleri
+let moveX = 0;
+let moveY = 0;
+let movePointer = null;
+
+// Nişan değerleri
+let aimX = 1;
+let aimY = 0;
+let aiming = false;
+let aimPointer = null;
+let mouseAiming = false;
+
+bestText.textContent = best;
+
+// OYUNU BAŞLAT
+function startGame() {
+  if (animationId !== null) {
+    cancelAnimationFrame(animationId);
+  }
+
+  score = 0;
+  gameTime = 0;
+  spawnTimer = 0;
+
+  zombies = [];
+  bullets = [];
+  particles = [];
+
+  moveX = 0;
+  moveY = 0;
+  aimX = 1;
+  aimY = 0;
+  aiming = false;
+  mouseAiming = false;
+
+  resetMoveJoystick();
+  resetAimJoystick();
+
+  player = {
+    x: W / 2,
+    y: H / 2,
+    radius: 17,
+    speed: 230,
+    health: 3,
+    invincible: 0
+  };
+
+  running = true;
+  lastTime = performance.now();
+
+  overlay.classList.add("hidden");
+  updateStats();
+
+  animationId = requestAnimationFrame(loop);
+}
+
+function updateStats() {
+  scoreText.textContent = score;
+  timeText.textContent = Math.floor(gameTime);
+  bestText.textContent = best;
+}
+
+// ZOMBİ OLUŞTUR
+function spawnZombie() {
+  const side = Math.floor(Math.random() * 4);
+
+  let x, y;
+
+  if (side === 0) {
+    x = Math.random() * W;
+    y = -25;
+  } else if (side === 1) {
+    x = W + 25;
+    y = Math.random() * H;
+  } else if (side === 2) {
+    x = Math.random() * W;
+    y = H + 25;
+  } else {
+    x = -25;
+    y = Math.random() * H;
+  }
+
+  const difficulty = Math.min(gameTime / 60, 1);
+
+  zombies.push({
+    x,
+    y,
+    radius: 16,
+    speed: 48 + Math.random() * 22 + difficulty * 35
+  });
+}
+
+// PARÇACIK EFEKTİ
+function createParticles(x, y, amount = 6) {
+  for (let i = 0; i < amount; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 35 + Math.random() * 100;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 0.35,
+      maxLife: 0.35
+    });
+  }
+}
+
+// NİŞAN YÖNÜNE ATEŞ ET
+function shoot() {
+  if (!player || !running) return;
+
+  const length = Math.hypot(aimX, aimY);
+
+  if (length < 0.1) return;
+
+  const dx = aimX / length;
+  const dy = aimY / length;
+
+  bullets.push({
+    x: player.x + dx * (player.radius + 5),
+    y: player.y + dy * (player.radius + 5),
+    vx: dx * 510,
+    vy: dy * 510,
+    radius: 5,
+    life: 1.5
+  });
+}
+
+// GÜNCELLEME
+function update(dt) {
+  gameTime += dt;
+
+  if (player.invincible > 0) {
+    player.invincible -= dt;
+  }
+
+  // HAREKET
+  let mx = 0;
+  let my = 0;
+
+  if (keys["arrowleft"] || keys["a"]) mx--;
+  if (keys["arrowright"] || keys["d"]) mx++;
+  if (keys["arrowup"] || keys["w"]) my--;
+  if (keys["arrowdown"] || keys["s"]) my++;
+
+  mx += moveX;
+  my += moveY;
+
+  const moveLength = Math.hypot(mx, my);
+
+  if (moveLength > 1) {
+    mx /= moveLength;
+    my /= moveLength;
+  }
+
+  player.x += mx * player.speed * dt;
+  player.y += my * player.speed * dt;
+
+  player.x = Math.max(
+    player.radius,
+    Math.min(W - player.radius, player.x)
+  );
+
+  player.y = Math.max(
+    player.radius,
+    Math.min(H - player.radius, player.y)
+  );
+
+  // ZOMBİ ÜRETİMİ
+  spawnTimer += dt;
+
+  const spawnInterval = Math.max(0.45, 1.5 - gameTime * 0.012);
+
+  if (spawnTimer >= spawnInterval) {
+    spawnTimer = 0;
+    spawnZombie();
+  }
+
+  // ZOMBİLERİ HAREKET ETTİR
+  for (let i = zombies.length - 1; i >= 0; i--) {
+    const zombie = zombies[i];
+
+    const dx = player.x - zombie.x;
+    const dy = player.y - zombie.y;
+    const distance = Math.hypot(dx, dy) || 1;
+
+    zombie.x += dx / distance * zombie.speed * dt;
+    zombie.y += dy / distance * zombie.speed * dt;
+
+    // OYUNCUYA TEMAS
+    if (
+      distance < player.radius + zombie.radius &&
+      player.invincible <= 0
+    ) {
+      player.health--;
+      player.invincible = 1.2;
+
+      createParticles(player.x, player.y, 12);
+
+      if (player.health <= 0) {
+        endGame();
+        return;
+      }
+    }
+  }
+
+  // MERMİLER
+  for (let i = bullets.length - 1; i >= 0; i--) {
+    const bullet = bullets[i];
+
+    bullet.x += bullet.vx * dt;
+    bullet.y += bullet.vy * dt;
+    bullet.life -= dt;
+
+    let hit = false;
+
+    for (let j = zombies.length - 1; j >= 0; j--) {
+      const zombie = zombies[j];
+
+      const distance = Math.hypot(
+        bullet.x - zombie.x,
+        bullet.y - zombie.y
+      );
+
+      if (distance < bullet.radius + zombie.radius) {
+        createParticles(zombie.x, zombie.y);
+
+        zombies.splice(j, 1);
+        bullets.splice(i, 1);
+
+        score += 10;
+        hit = true;
+        break;
+      }
+    }
+
+    if (!hit && (
+      bullet.life <= 0 ||
+      bullet.x < 0 || bullet.x > W ||
+      bullet.y < 0 || bullet.y > H
+    )) {
+      bullets.splice(i, 1);
+    }
+  }
+
+  // PARÇACIKLAR
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt;
+
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+    }
+  }
+
+  if (score > best) {
+    best = score;
+    localStorage.setItem("dpZombieBest", best);
+  }
+
+  updateStats();
+}
+
+// ARKA PLAN
+function drawBackground() {
+  ctx.fillStyle = "#15101d";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = "#2b2038";
+  ctx.lineWidth = 1;
+
+  for (let x = 0; x <= W; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, H);
+    ctx.stroke();
+  }
+
+  for (let y = 0; y <= H; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+}
+
+// NİŞAN ÇİZGİSİ
+function drawAimLine() {
+  if (!aiming || !player) return;
+
+  const length = Math.hypot(aimX, aimY) || 1;
+  const dx = aimX / length;
+  const dy = aimY / length;
+
+  const startX = player.x + dx * 23;
+  const startY = player.y + dy * 23;
+  const endX = player.x + dx * 150;
+  const endY = player.y + dy * 150;
+
+  ctx.save();
+
+  // Nişan çizgisi
+  ctx.strokeStyle = "#c084fc";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([9, 8]);
+  ctx.globalAlpha = 0.9;
+
+  ctx.beginPath();
+  ctx.moveTo(startX, startY);
+  ctx.lineTo(endX, endY);
+  ctx.stroke();
+
+  // Nişan noktası
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = "#e9d5ff";
+  ctx.shadowColor = "#a855f7";
+  ctx.shadowBlur = 15;
+
+  ctx.beginPath();
+  ctx.arc(endX, endY, 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+// OYUNCU
+function drawPlayer() {
+  ctx.fillStyle = "#00000055";
+
+  ctx.beginPath();
+  ctx.arc(
+    player.x + 3,
+    player.y + 5,
+    player.radius,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+
+  if (
+    player.invincible > 0 &&
+    Math.floor(player.invincible * 12) % 2 === 0
+  ) return;
+
+  ctx.fillStyle = "#a855f7";
+
+  ctx.beginPath();
+  ctx.arc(
+    player.x,
+    player.y,
+    player.radius,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+
+  ctx.strokeStyle = "#e9d5ff";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Oyuncunun baktığı yön
+  const angle = Math.atan2(aimY, aimX);
+
+  ctx.fillStyle = "#e9d5ff";
+  ctx.beginPath();
+  ctx.arc(
+    player.x + Math.cos(angle) * 11,
+    player.y + Math.sin(angle) * 11,
+    5,
+    0,
+    Math.PI * 2
+  );
+  ctx.fill();
+
+  // GÖZLER
+  ctx.fillStyle = "white";
+
+  ctx.beginPath();
+  ctx.arc(player.x - 6, player.y - 4, 3, 0, Math.PI * 2);
+  ctx.arc(player.x + 6, player.y - 4, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // CAN GÖSTERGESİ
+  for (let i = 0; i < 3; i++) {
+    ctx.fillStyle = i < player.health ? "#c084fc" : "#493c55";
+
+    ctx.fillRect(
+      player.x - 18 + i * 13,
+      player.y - 30,
+      10,
+      4
+    );
+  }
+}
+
+// ZOMBİLER
+function drawZombies() {
+  zombies.forEach(zombie => {
+    ctx.fillStyle = "#4ade80";
+
+    ctx.beginPath();
+    ctx.arc(
+      zombie.x,
+      zombie.y,
+      zombie.radius,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.strokeStyle = "#166534";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = "#172b1e";
+
+    ctx.beginPath();
+    ctx.arc(zombie.x - 5, zombie.y - 3, 3, 0, Math.PI * 2);
+    ctx.arc(zombie.x + 5, zombie.y - 3, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(zombie.x - 5, zombie.y + 6, 10, 3);
+  });
+}
+
+// MERMİLER
+function drawBullets() {
+  bullets.forEach(bullet => {
+    ctx.fillStyle = "#facc15";
+    ctx.shadowColor = "#facc15";
+    ctx.shadowBlur = 12;
+
+    ctx.beginPath();
+    ctx.arc(
+      bullet.x,
+      bullet.y,
+      bullet.radius,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+  });
+}
+
+// PARÇACIKLAR
+function drawParticles() {
+  particles.forEach(p => {
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = "#c084fc";
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+}
+
+// TÜM ÇİZİMLER
+function draw() {
+  drawBackground();
+  drawParticles();
+  drawBullets();
+  drawZombies();
+
+  drawAimLine();
+  drawPlayer();
+}
+
+// ANA DÖNGÜ
+function loop(timestamp) {
+  if (!running) return;
+
+  const dt = Math.min((timestamp - lastTime) / 1000, 0.04);
+  lastTime = timestamp;
+
+  update(dt);
+  draw();
+
+  if (running) {
+    animationId = requestAnimationFrame(loop);
+  }
+}
+
+// OYUN BİTİŞİ
+function endGame() {
+  running = false;
+  aiming = false;
+  mouseAiming = false;
+
+  if (score > best) {
+    best = score;
+    localStorage.setItem("dpZombieBest", best);
+  }
+
+  updateStats();
+
+  overlayTitle.textContent = "OYUN BİTTİ!";
+  overlayText.textContent =
+    "Skor: " + score + " | Süre: " + Math.floor(gameTime) + " saniye";
+
+  startButton.textContent = "TEKRAR OYNA";
+  overlay.classList.remove("hidden");
+
+  draw();
+}
+
+// KLAVYE KONTROLLERİ
+document.addEventListener("keydown", event => {
+  const key = event.key.toLowerCase();
+
+  if (
+    ["arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)
+  ) {
+    event.preventDefault();
+  }
+
+  keys[key] = true;
+});
+
+document.addEventListener("keyup", event => {
+  keys[event.key.toLowerCase()] = false;
+});
+
+window.addEventListener("blur", () => {
+  keys = {};
+  moveX = 0;
+  moveY = 0;
+  aiming = false;
+  mouseAiming = false;
+
+  resetMoveJoystick();
+  resetAimJoystick();
+});
+
+// CANVAS KOORDİNATLARI
+function getCanvasPosition(event) {
+  const rect = canvas.getBoundingClientRect();
+
+  return {
+    x: (event.clientX - rect.left) * (W / rect.width),
+    y: (event.clientY - rect.top) * (H / rect.height)
+  };
+}
+
+// PC NİŞAN ALMA
+canvas.addEventListener("pointerdown", event => {
+  if (!running || event.pointerType !== "mouse") return;
+
+  event.preventDefault();
+
+  mouseAiming = true;
+  aiming = true;
+
+  canvas.setPointerCapture(event.pointerId);
+
+  updateMouseAim(event);
+});
+
+canvas.addEventListener("pointermove", event => {
+  if (!mouseAiming || event.pointerType !== "mouse") return;
+
+  updateMouseAim(event);
+});
+
+function updateMouseAim(event) {
+  if (!player) return;
+
+  const pos = getCanvasPosition(event);
+
+  const dx = pos.x - player.x;
+  const dy = pos.y - player.y;
+
+  const length = Math.hypot(dx, dy);
+
+  if (length > 5) {
+    aimX = dx / length;
+    aimY = dy / length;
+  }
+}
+
+canvas.addEventListener("pointerup", event => {
+  if (!mouseAiming || event.pointerType !== "mouse") return;
+
+  updateMouseAim(event);
+
+  mouseAiming = false;
+  aiming = false;
+
+  shoot();
+});
+
+canvas.addEventListener("pointercancel", () => {
+  mouseAiming = false;
+  aiming = false;
+});
+
+// HAREKET JOYSTICK'İ
+moveJoystick.addEventListener("pointerdown", event => {
+  if (!running || movePointer !== null) return;
+
+  movePointer = event.pointerId;
+  moveJoystick.setPointerCapture(event.pointerId);
+
+  updateMoveJoystick(event);
+});
+
+moveJoystick.addEventListener("pointermove", event => {
+  if (event.pointerId === movePointer) {
+    updateMoveJoystick(event);
+  }
+});
+
+function updateMoveJoystick(event) {
+  const rect = moveJoystick.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  let dx = event.clientX - centerX;
+  let dy = event.clientY - centerY;
+
+  const max = (rect.width / 2) - 25;
+  const length = Math.hypot(dx, dy);
+
+  if (length > max) {
+    dx = dx / length * max;
+    dy = dy / length * max;
+  }
+
+  moveX = dx / max;
+  moveY = dy / max;
+
+  moveStick.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+
+function resetMoveJoystick() {
+  movePointer = null;
+  moveX = 0;
+  moveY = 0;
+  moveStick.style.transform = "translate(0, 0)";
+}
+
+function releaseMoveJoystick(event) {
+  if (event.pointerId !== movePointer) return;
+  resetMoveJoystick();
+}
+
+moveJoystick.addEventListener("pointerup", releaseMoveJoystick);
+moveJoystick.addEventListener("pointercancel", releaseMoveJoystick);
+
+// NİŞAN JOYSTICK'İ
+aimJoystick.addEventListener("pointerdown", event => {
+  if (!running || aimPointer !== null) return;
+
+  aimPointer = event.pointerId;
+  aimJoystick.setPointerCapture(event.pointerId);
+
+  aiming = true;
+  updateAimJoystick(event);
+});
+
+aimJoystick.addEventListener("pointermove", event => {
+  if (event.pointerId === aimPointer) {
+    updateAimJoystick(event);
+  }
+});
+
+function updateAimJoystick(event) {
+  const rect = aimJoystick.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  let dx = event.clientX - centerX;
+  let dy = event.clientY - centerY;
+
+  const max = (rect.width / 2) - 25;
+  const length = Math.hypot(dx, dy);
+
+  if (length > max) {
+    dx = dx / length * max;
+    dy = dy / length * max;
+  }
+
+  const distance = Math.hypot(dx, dy);
+
+  if (distance > 5) {
+    aimX = dx / distance;
+    aimY = dy / distance;
+  }
+
+  aimStick.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+
+function resetAimJoystick() {
+  aimPointer = null;
+  aimStick.style.transform = "translate(0, 0)";
+}
+
+function releaseAimJoystick(event) {
+  if (event.pointerId !== aimPointer) return;
+
+  // Joystick bırakıldığında ateş et
+  resetAimJoystick();
+  aiming = false;
+
+  shoot();
+}
+
+aimJoystick.addEventListener("pointerup", releaseAimJoystick);
+aimJoystick.addEventListener("pointercancel", releaseAimJoystick);
+
+// BAŞLAT
+startButton.addEventListener("click", startGame);
+
+// İLK EKRAN
+drawBackground();
+</script>
+
+</body>
+</html>
