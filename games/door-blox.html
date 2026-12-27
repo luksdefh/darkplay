@@ -3,59 +3,32 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DOOR BLOX | DarkPlay</title>
-  <link rel="stylesheet" href="../style.css">
   <style>
     body {
       margin: 0;
       background: #100b1c;
       color: white;
       font-family: Arial, sans-serif;
-    }
-
-    .game-container {
-      width: 95%;
-      max-width: 1100px;
-      margin: 30px auto;
       text-align: center;
     }
-
-    #gamemonetize-video {
+    h1 { padding: 15px; }
+    iframe {
+      display: block;
       width: 100%;
-      min-height: 480px;
-      overflow: hidden;
-      border-radius: 12px;
+      height: 600px;
+      border: 0;
     }
   </style>
 </head>
 <body>
+  <h1>DOOR BLOX: 50 Doors Hotel Horror</h1>
 
-  <main class="game-container">
-    <h1>DOOR BLOX: 50 Doors Hotel Horror</h1>
-    <div id="gamemonetize-video"></div>
-  </main>
-
-  <script>
-    window.VIDEO_OPTIONS = {
-      gameid: "opxam2anay47gssnt7qcz6pm2t4gsby6",
-      width: "100%",
-      height: "480px",
-      color: "#3f007e",
-      getAds: "true",
-      miniPlayer: "true"
-    };
-
-    (function (a, b, c) {
-      var d = a.getElementsByTagName(b)[0];
-      a.getElementById(c) || (
-        a = a.createElement(b),
-        a.id = c,
-        a.src = "https://api.gamemonetize.com/video.js",
-        d.parentNode.insertBefore(a, d)
-      );
-    })(document, "script", "gamemonetize-video-api");
-  </script>
-
+  <iframe
+    src="https://html5.gamemonetize.co/opxam2anay47gssnt7qcz6pm2t4gsby6/"
+    allow="fullscreen; autoplay"
+    allowfullscreen>
+  </iframe>
 </body>
 </html>
