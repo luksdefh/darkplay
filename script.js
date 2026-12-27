@@ -82,7 +82,8 @@ function openGame(game) {
     const games = {
         snake: "games/snake.html",
         "2048": "games/2048.html",
-        zombie: "games/zombie.html"
+        zombie: "games/zombie.html",
+        "door-blox": "games/door-blox.html"
     };
 
     if (games[game]) {
@@ -98,4 +99,3 @@ document.querySelectorAll("[data-game]").forEach(button => {
         openGame(button.dataset.game);
     });
 });
-                              
