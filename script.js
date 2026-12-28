@@ -1,5 +1,5 @@
 
-// Mobil menü
+// MOBİL MENÜ
 const menuButton = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
 
@@ -20,7 +20,7 @@ if (menuButton && nav) {
     });
 }
 
-// Arama ve kategori sistemi
+// ARAMA VE KATEGORİ SİSTEMİ
 const categories = document.querySelectorAll(".category");
 const searchInput = document.getElementById("searchInput");
 const gameCards = document.querySelectorAll(".game-card");
@@ -58,7 +58,7 @@ function filterGames() {
     }
 }
 
-// Kategori butonları
+// KATEGORİ BUTONLARI
 categories.forEach(button => {
     button.addEventListener("click", () => {
         categories.forEach(item => {
@@ -72,30 +72,24 @@ categories.forEach(button => {
     });
 });
 
-// Arama kutusu
+// ARAMA KUTUSU
 if (searchInput) {
     searchInput.addEventListener("input", filterGames);
 }
 
-// Oyun sayfaları
-function openGame(game) {
-    const games = {
-        snake: "games/snake.html",
-        "2048": "games/2048.html",
-        zombie: "games/zombie.html",
-        "door-blox": "games/door-blox.html",
-        "fruit-merge": "games/fruit-merge.html"
-        
-    };
+// OYUN SAYFALARI
+const gamePages = {
+    "fruit-merge": "games/fruit-merge.html",
+    "door-blox": "games/door-blox.html"
+};
 
-    if (games[game]) {
-        window.location.href = games[game];
-    } else {
-        alert("Bu oyun henüz eklenmedi. Yakında DarkPlay'de!");
+function openGame(game) {
+    if (gamePages[game]) {
+        window.location.href = gamePages[game];
     }
 }
 
-// Oyun butonları
+// OYUN BUTONLARI
 document.querySelectorAll("[data-game]").forEach(button => {
     button.addEventListener("click", () => {
         openGame(button.dataset.game);
