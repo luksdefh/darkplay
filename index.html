@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080810">
-    <meta name="description" content="DarkPlay - Ücretsiz mini oyun platformu">
+    <meta name="description" content="DarkPlay - Ücretsiz HTML5 oyun platformu">
     <title>DarkPlay | Play Beyond</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -30,7 +30,6 @@
 
 <main>
 
-    <!-- HERO -->
     <section class="hero">
         <div class="hero-bg-grid"></div>
         <div class="hero-orb"></div>
@@ -62,11 +61,11 @@
 
             <div class="hero-bottom-info">
                 <div class="hero-mini-stat">
-                    <strong>06</strong>
+                    <strong>02</strong>
                     <span>OYUN</span>
                 </div>
                 <div class="hero-mini-stat">
-                    <strong>05</strong>
+                    <strong>02</strong>
                     <span>KATEGORİ</span>
                 </div>
                 <div class="hero-mini-stat">
@@ -97,13 +96,13 @@
             </div>
 
             <div class="floating-card float-snake">
-                <span>⌁</span>
-                <small>ARCADE</small>
+                <span>🍉</span>
+                <small>MERGE</small>
             </div>
 
             <div class="floating-card float-race">
-                <span>RACE</span>
-                <small>SPEED</small>
+                <span>PLAY</span>
+                <small>BEYOND</small>
             </div>
         </div>
 
@@ -113,7 +112,6 @@
         </div>
     </section>
 
-    <!-- KATEGORİLER -->
     <section class="categories section-wrap" id="categories">
         <div class="section-heading">
             <div>
@@ -125,15 +123,11 @@
 
         <div class="category-list">
             <button class="category active" data-category="all">Tümü</button>
-            <button class="category" data-category="arcade">Arcade</button>
-            <button class="category" data-category="race">Yarış</button>
             <button class="category" data-category="puzzle">Zeka</button>
             <button class="category" data-category="action">Aksiyon</button>
-            <button class="category" data-category="platform">Platform</button>
         </div>
     </section>
 
-    <!-- OYUNLAR -->
     <section class="games section-wrap" id="games">
 
         <div class="section-heading game-heading">
@@ -143,7 +137,7 @@
             </div>
             <div class="library-count">
                 <span class="count-dot"></span>
-                06 OYUN LİSTELENDİ
+                02 OYUN LİSTELENDİ
             </div>
         </div>
 
@@ -163,178 +157,55 @@
 
         <div class="game-grid" id="gameGrid">
 
-            <!-- SNAKE -->
-            <article class="game-card" data-category="arcade" data-name="snake">
-                <div class="game-cover cover-snake">
+            <!-- FRUIT MERGE -->
+            <article class="game-card"
+                     data-category="puzzle"
+                     data-name="fruit merge island watermelon drop">
+
+                <div class="game-cover cover-fruit-merge">
+                    <img
+                        src="https://img.gamemonetize.com/8arfx6uau0sk4w2dfwatcynsgazv4xh8/512x384.jpg"
+                        alt="Fruit Merge Island: Watermelon Drop"
+                        class="game-cover-image"
+                    >
+
                     <span class="cover-number">01</span>
-                    <span class="cover-category">ARCADE CLASSIC</span>
-
-                    <div class="snake-art">
-                        <div class="snake-line">
-                            <i></i><i></i><i></i><i></i><i></i>
-                        </div>
-                        <div class="snake-head">
-                            <span></span>
-                        </div>
-                        <div class="snake-food"></div>
-                    </div>
-
-                    <div class="cover-bottom-title">SNAKE</div>
+                    <span class="cover-category">PUZZLE · MERGE</span>
+                    <div class="cover-bottom-title">FRUIT MERGE</div>
                 </div>
 
                 <div class="game-info">
                     <div class="game-info-top">
                         <div>
-                            <h3>Snake</h3>
-                            <p>Arcade · Klasik</p>
+                            <h3>Fruit Merge Island</h3>
+                            <p>Zeka · Meyve Birleştirme</p>
                         </div>
                         <span class="status-live">OYUNDA</span>
                     </div>
 
-                    <button data-game="snake" class="game-play-btn">
-                        ŞİMDİ OYNA <span>↗</span>
-                    </button>
-                </div>
-            </article>
-
-            <!-- 2048 -->
-            <article class="game-card" data-category="puzzle" data-name="2048">
-                <div class="game-cover cover-2048">
-                    <span class="cover-number">02</span>
-                    <span class="cover-category">BRAIN PUZZLE</span>
-
-                    <div class="puzzle-art">
-                        <div class="puzzle-tile tile-a">2</div>
-                        <div class="puzzle-tile tile-b">4</div>
-                        <div class="puzzle-tile tile-c">8</div>
-                        <div class="puzzle-tile tile-d">16</div>
-                        <div class="puzzle-tile tile-e">32</div>
-                        <div class="puzzle-tile tile-f">64</div>
+                    <div class="device-label mobile-ready">
+                        PC VE MOBİL
                     </div>
 
-                    <div class="cover-bottom-title">2048</div>
-                </div>
-
-                <div class="game-info">
-                    <div class="game-info-top">
-                        <div>
-                            <h3>2048</h3>
-                            <p>Zeka · Bulmaca</p>
-                        </div>
-                        <span class="status-live">OYUNDA</span>
-                    </div>
-
-                    <button data-game="2048" class="game-play-btn">
-                        ŞİMDİ OYNA <span>↗</span>
-                    </button>
-                </div>
-            </article>
-
-            <!-- RACING -->
-            <article class="game-card" data-category="race" data-name="racing">
-                <div class="game-cover cover-racing">
-                    <span class="cover-number">03</span>
-                    <span class="cover-category">SPEED RACE</span>
-
-                    <div class="road">
-                        <div class="road-line"></div>
-                        <div class="race-car">
-                            <div class="car-window"></div>
-                            <div class="car-light"></div>
-                        </div>
-                    </div>
-
-                    <div class="cover-bottom-title">RACING</div>
-                </div>
-
-                <div class="game-info">
-                    <div class="game-info-top">
-                        <div>
-                            <h3>Racing</h3>
-                            <p>Yarış · Hız</p>
-                        </div>
-                        <span class="status-soon">YAKINDA</span>
-                    </div>
-
-                    <button data-game="racing" class="game-play-btn">
-                        YAKINDA <span>↗</span>
-                    </button>
-                </div>
-            </article>
-
-            <!-- PLATFORMER -->
-            <article class="game-card" data-category="platform" data-name="platform">
-                <div class="game-cover cover-platform">
-                    <span class="cover-number">04</span>
-                    <span class="cover-category">PIXEL ADVENTURE</span>
-
-                    <div class="platform-art">
-                        <div class="pixel-moon"></div>
-                        <div class="pixel-cloud cloud-a"></div>
-                        <div class="pixel-cloud cloud-b"></div>
-                        <div class="pixel-ground"></div>
-                        <div class="pixel-player">
-                            <span></span>
-                        </div>
-                        <div class="pixel-platform"></div>
-                    </div>
-
-                    <div class="cover-bottom-title">ADVENTURE</div>
-                </div>
-
-                <div class="game-info">
-                    <div class="game-info-top">
-                        <div>
-                            <h3>Platformer</h3>
-                            <p>Platform · Macera</p>
-                        </div>
-                        <span class="status-soon">YAKINDA</span>
-                    </div>
-
-                    <button data-game="platform" class="game-play-btn">
-                        YAKINDA <span>↗</span>
-                    </button>
-                </div>
-            </article>
-
-            <!-- ZOMBIE SURVIVAL -->
-            <article class="game-card" data-category="action" data-name="zombie survival">
-                <div class="game-cover cover-zombie">
-                    <span class="cover-number">05</span>
-                    <span class="cover-category">ACTION SURVIVAL</span>
-
-                    <div class="zombie-art">
-                        🧟
-                    </div>
-
-                    <div class="cover-bottom-title">ZOMBIE SURVIVAL</div>
-                </div>
-
-                <div class="game-info">
-                    <div class="game-info-top">
-                        <div>
-                            <h3>Zombie Survival</h3>
-                            <p>Aksiyon · Hayatta Kalma</p>
-                        </div>
-                        <span class="status-live">OYUNDA</span>
-                    </div>
-
-                    <button data-game="zombie" class="game-play-btn">
+                    <button data-game="fruit-merge" class="game-play-btn">
                         ŞİMDİ OYNA <span>↗</span>
                     </button>
                 </div>
             </article>
 
             <!-- DOOR BLOX -->
-            <article class="game-card" data-category="action" data-name="door blox 50 doors hotel horror">
+            <article class="game-card"
+                     data-category="action"
+                     data-name="door blox 50 doors hotel horror">
+
                 <div class="game-cover cover-door-blox">
                     <img
                         src="https://img.gamemonetize.com/opxam2anay47gssnt7qcz6pm2t4gsby6/512x384.jpg"
                         alt="DOOR BLOX 50 Doors Hotel Horror"
-                        style="width:100%;height:100%;object-fit:cover;"
+                        class="game-cover-image"
                     >
 
-                    <span class="cover-number">06</span>
+                    <span class="cover-number">02</span>
                     <span class="cover-category">HORROR · ACTION</span>
                     <div class="cover-bottom-title">DOOR BLOX</div>
                 </div>
@@ -343,9 +214,13 @@
                     <div class="game-info-top">
                         <div>
                             <h3>DOOR BLOX</h3>
-                            <p>Korku · Aksiyon · Multiplayer</p>
+                            <p>Korku · Aksiyon</p>
                         </div>
                         <span class="status-live">OYUNDA</span>
+                    </div>
+
+                    <div class="device-label pc-recommended">
+                        PC ÖNERİLİR
                     </div>
 
                     <button data-game="door-blox" class="game-play-btn">
@@ -361,7 +236,6 @@
         </p>
     </section>
 
-    <!-- ALT BANNER -->
     <section class="final-banner">
         <div class="banner-decoration">D</div>
         <div class="banner-content">
@@ -383,6 +257,5 @@
 </footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>
