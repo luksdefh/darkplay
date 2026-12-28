@@ -1415,3 +1415,22 @@ nav a.nav-active {
     font-size: 85px;
     filter: drop-shadow(0 0 18px #a855f7);
 }
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 18px 0;
+}
+
+.footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--light-purple);
+}
