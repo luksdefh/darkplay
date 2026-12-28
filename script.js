@@ -83,7 +83,9 @@ function openGame(game) {
         snake: "games/snake.html",
         "2048": "games/2048.html",
         zombie: "games/zombie.html",
-        "door-blox": "games/door-blox.html"
+        "door-blox": "games/door-blox.html",
+        "fruit-merge": "games/fruit-merge.html"
+        
     };
 
     if (games[game]) {
