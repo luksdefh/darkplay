@@ -2,104 +2,245 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080810">
-    <title>Fruit Merge Island | DarkPlay</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruit Merge | DarkPlay</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #080810;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+body {
+    margin: 0;
+    background: #080810;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        header {
-            height: 65px;
-            display: flex;
-            align-items: center;
-            padding: 0 20px;
-            border-bottom: 1px solid #292338;
-        }
+header {
+    padding: 20px 7%;
+    border-bottom: 1px solid #292338;
+}
 
-        header a {
-            color: #c084fc;
-            text-decoration: none;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+}
 
-        main {
-            width: 100%;
-            max-width: 650px;
-            margin: 20px auto;
-            padding: 0 12px;
-            text-align: center;
-        }
+.logo span {
+    color: #a855f7;
+}
 
-        h1 {
-            font-size: 22px;
-            margin: 12px 0 18px;
-        }
+main {
+    width: 92%;
+    max-width: 1000px;
+    margin: 35px auto 60px;
+}
 
-        .game-container {
-            width: 100%;
-            max-width: 450px;
-            margin: auto;
-            aspect-ratio: 450 / 800;
-            background: #000;
-            border: 1px solid #7135a5;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 0 25px #8b2be255;
-        }
+h1 {
+    text-align: center;
+    margin: 0 0 25px;
+}
 
-        iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 11px 17px;
+    color: white;
+    background: #171323;
+    border: 1px solid #593477;
+    border-radius: 7px;
+    text-decoration: none;
+}
 
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #c084fc;
-            text-decoration: none;
-            font-size: 14px;
-        }
-    </style>
+.back-link:hover {
+    background: #a855f7;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 450 / 800;
+    margin: auto;
+    overflow: hidden;
+    border: 2px solid #a855f7;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #a855f744;
+    background: #000;
+}
+
+.game-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.game-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px auto;
+}
+
+.game-buttons button {
+    padding: 12px 18px;
+    color: white;
+    background: #171323;
+    border: 1px solid #593477;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.game-buttons button:hover,
+.game-buttons button.active {
+    background: #7e22ce;
+    border-color: #c084fc;
+}
+
+#message {
+    text-align: center;
+    color: #c084fc;
+    min-height: 20px;
+    font-size: 13px;
+}
+
+.game-container:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+}
+
+.game-container:fullscreen iframe {
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 500px) {
+    main {
+        width: 94%;
+    }
+
+    .game-buttons {
+        gap: 8px;
+    }
+
+    .game-buttons button {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <a href="../index.html">← DARKPLAY</a>
-    </header>
+<header>
+    <a href="../index.html" class="logo">
+        DARK<span>PLAY</span>
+    </a>
+</header>
 
-    <main>
-        <h1>Fruit Merge Island: Watermelon Drop</h1>
+<main>
+    <h1>Fruit Merge Island</h1>
 
-        <div class="game-container">
-            <iframe
-                src="https://html5.gamemonetize.co/8arfx6uau0sk4w2dfwatcynsgazv4xh8/"
-                title="Fruit Merge Island: Watermelon Drop"
-                allow="fullscreen; autoplay; gamepad"
-                allowfullscreen
-                loading="eager">
-            </iframe>
-        </div>
+    <a href="../index.html" class="back-link">
+        ← Ana Sayfaya Dön
+    </a>
 
-        <a class="back-link" href="../index.html">
-            DARKPLAY ANA SAYFAYA DÖN
-        </a>
-    </main>
+    <div class="game-container" id="gameFrame">
+        <iframe
+            src="https://html5.gamemonetize.co/8arfx6uau0sk4w2dfwatcynsgazv4xh8/"
+            title="Fruit Merge Island: Watermelon Drop"
+            allow="fullscreen; autoplay; gamepad"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="game-buttons">
+        <button id="likeBtn">👍 Beğen <span id="likeCount">0</span></button>
+        <button id="dislikeBtn">👎 Beğenme <span id="dislikeCount">0</span></button>
+        <button id="shareBtn">↗ Paylaş</button>
+        <button id="fullscreenBtn">⛶ Tam Ekran</button>
+    </div>
+
+    <p id="message"></p>
+</main>
+
+<script>
+let liked = false;
+let disliked = false;
+
+const likeBtn = document.getElementById("likeBtn");
+const dislikeBtn = document.getElementById("dislikeBtn");
+const likeCount = document.getElementById("likeCount");
+const dislikeCount = document.getElementById("dislikeCount");
+const message = document.getElementById("message");
+const gameFrame = document.getElementById("gameFrame");
+
+likeBtn.addEventListener("click", () => {
+    liked = !liked;
+
+    if (liked) disliked = false;
+
+    likeBtn.classList.toggle("active", liked);
+    dislikeBtn.classList.toggle("active", disliked);
+
+    likeCount.textContent = liked ? "1" : "0";
+    dislikeCount.textContent = disliked ? "1" : "0";
+});
+
+dislikeBtn.addEventListener("click", () => {
+    disliked = !disliked;
+
+    if (disliked) liked = false;
+
+    likeBtn.classList.toggle("active", liked);
+    dislikeBtn.classList.toggle("active", disliked);
+
+    likeCount.textContent = liked ? "1" : "0";
+    dislikeCount.textContent = disliked ? "1" : "0";
+});
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+    const shareData = {
+        title: "Fruit Merge Island | DarkPlay",
+        text: "DarkPlay'de Fruit Merge Island oyununu oyna!",
+        url: window.location.href
+    };
+
+    try {
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else {
+            await navigator.clipboard.writeText(window.location.href);
+            message.textContent = "Oyun bağlantısı kopyalandı!";
+        }
+    } catch (error) {
+        message.textContent = "Paylaşım tamamlanamadı.";
+    }
+});
+
+document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+    try {
+        if (!document.fullscreenElement) {
+            await gameFrame.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        message.textContent = "Tam ekran bu tarayıcıda desteklenmiyor.";
+    }
+});
+</script>
 
 </body>
 </html>
