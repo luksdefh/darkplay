@@ -2,33 +2,245 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DOOR BLOX | DarkPlay</title>
-  <style>
-    body {
-      margin: 0;
-      background: #100b1c;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    h1 { padding: 15px; }
-    iframe {
-      display: block;
-      width: 100%;
-      height: 600px;
-      border: 0;
-    }
-  </style>
-</head>
-<body>
-  <h1>DOOR BLOX: 50 Doors Hotel Horror</h1>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Door Blox | DarkPlay</title>
 
-  <iframe
-    src="https://html5.gamemonetize.co/opxam2anay47gssnt7qcz6pm2t4gsby6/"
-    allow="fullscreen; autoplay"
-    allowfullscreen>
-  </iframe>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080810;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px 7%;
+    border-bottom: 1px solid #292338;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+main {
+    width: 92%;
+    max-width: 1000px;
+    margin: 35px auto 60px;
+}
+
+h1 {
+    text-align: center;
+    margin: 0 0 25px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 11px 17px;
+    color: white;
+    background: #171323;
+    border: 1px solid #593477;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    background: #a855f7;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 4 / 3;
+    margin: auto;
+    overflow: hidden;
+    border: 2px solid #a855f7;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #a855f744;
+    background: #000;
+}
+
+.game-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.game-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px auto;
+}
+
+.game-buttons button {
+    padding: 12px 18px;
+    color: white;
+    background: #171323;
+    border: 1px solid #593477;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.game-buttons button:hover,
+.game-buttons button.active {
+    background: #7e22ce;
+    border-color: #c084fc;
+}
+
+#message {
+    text-align: center;
+    color: #c084fc;
+    min-height: 20px;
+    font-size: 13px;
+}
+
+.game-container:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+}
+
+.game-container:fullscreen iframe {
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 500px) {
+    main {
+        width: 94%;
+    }
+
+    .game-buttons {
+        gap: 8px;
+    }
+
+    .game-buttons button {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">
+        DARK<span>PLAY</span>
+    </a>
+</header>
+
+<main>
+    <h1>Door Blox: 50 Doors Hotel Horror</h1>
+
+    <a href="../index.html" class="back-link">
+        ← Ana Sayfaya Dön
+    </a>
+
+    <div class="game-container" id="gameFrame">
+        <iframe
+            src="https://html5.gamemonetize.co/opxam2anay47gssnt7qcz6pm2t4gsby6/"
+            title="Door Blox 50 Doors Hotel Horror"
+            allow="fullscreen; autoplay; gamepad"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="game-buttons">
+        <button id="likeBtn">👍 Beğen <span id="likeCount">0</span></button>
+        <button id="dislikeBtn">👎 Beğenme <span id="dislikeCount">0</span></button>
+        <button id="shareBtn">↗ Paylaş</button>
+        <button id="fullscreenBtn">⛶ Tam Ekran</button>
+    </div>
+
+    <p id="message"></p>
+</main>
+
+<script>
+let liked = false;
+let disliked = false;
+
+const likeBtn = document.getElementById("likeBtn");
+const dislikeBtn = document.getElementById("dislikeBtn");
+const likeCount = document.getElementById("likeCount");
+const dislikeCount = document.getElementById("dislikeCount");
+const message = document.getElementById("message");
+const gameFrame = document.getElementById("gameFrame");
+
+likeBtn.addEventListener("click", () => {
+    liked = !liked;
+
+    if (liked) disliked = false;
+
+    likeBtn.classList.toggle("active", liked);
+    dislikeBtn.classList.toggle("active", disliked);
+
+    likeCount.textContent = liked ? "1" : "0";
+    dislikeCount.textContent = disliked ? "1" : "0";
+});
+
+dislikeBtn.addEventListener("click", () => {
+    disliked = !disliked;
+
+    if (disliked) liked = false;
+
+    likeBtn.classList.toggle("active", liked);
+    dislikeBtn.classList.toggle("active", disliked);
+
+    likeCount.textContent = liked ? "1" : "0";
+    dislikeCount.textContent = disliked ? "1" : "0";
+});
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+    const shareData = {
+        title: "Door Blox | DarkPlay",
+        text: "DarkPlay'de Door Blox oyununu oyna!",
+        url: window.location.href
+    };
+
+    try {
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else {
+            await navigator.clipboard.writeText(window.location.href);
+            message.textContent = "Oyun bağlantısı kopyalandı!";
+        }
+    } catch (error) {
+        message.textContent = "Paylaşım tamamlanamadı.";
+    }
+});
+
+document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+    try {
+        if (!document.fullscreenElement) {
+            await gameFrame.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        message.textContent = "Tam ekran bu tarayıcıda desteklenmiyor.";
+    }
+});
+</script>
+
 </body>
 </html>
