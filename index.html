@@ -8,7 +8,56 @@
     <meta name="description" content="DarkPlay - Ücretsiz HTML5 oyun platformu">
     <title>DarkPlay | Play Beyond</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* DARKPLAY REKLAM ALANI */
+        .ad-slot-wrap {
+            width: 100%;
+            padding: 35px 8%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ad-slot {
+            width: 100%;
+            max-width: 970px;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px dashed #593477;
+            border-radius: 8px;
+            background: #11111d;
+            color: #89869a;
+            text-align: center;
+        }
+
+        .ad-slot-label {
+            color: #c084fc;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .ad-slot p {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .ad-slot-wrap {
+                padding: 25px 5%;
+            }
+
+            .ad-slot {
+                min-height: 100px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="header">
@@ -109,6 +158,14 @@
         <div class="hero-scroll">
             <span></span>
             AŞAĞI KAYDIR
+        </div>
+    </section>
+
+    <!-- GOOGLE ADSENSE REKLAM ALANI -->
+    <section class="ad-slot-wrap">
+        <div class="ad-slot">
+            <span class="ad-slot-label">REKLAM ALANI</span>
+            <p>Google AdSense reklamı burada gösterilecek.</p>
         </div>
     </section>
 
@@ -248,7 +305,6 @@
 
 </main>
 
-
 <footer class="footer">
     <a href="#" class="logo">
         <span class="logo-icon">D</span>
@@ -263,7 +319,6 @@
 
     <p>© 2026 DARKPLAY. Tüm Hakları Saklıdır.</p>
 </footer>
-    
 
 <script src="script.js"></script>
 </body>
