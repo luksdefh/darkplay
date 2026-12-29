@@ -160,6 +160,39 @@ h1 {
         font-size: 12px;
     }
 }
+    /* DARKPLAY MOR NEON BUTON TASARIMI */
+
+.game-buttons button {
+    padding: 12px 18px;
+    color: #fff;
+    background: linear-gradient(145deg, #211431, #130d20);
+    border: 1px solid #9333ea;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow:
+        0 0 7px #9333ea55,
+        inset 0 0 7px #9333ea22;
+}
+
+.game-buttons button:hover {
+    background: #7e22ce;
+    border-color: #c084fc;
+    box-shadow:
+        0 0 10px #a855f7,
+        0 0 22px #9333ea88;
+    transform: translateY(-2px);
+}
+
+.game-buttons button.active {
+    background: linear-gradient(145deg, #9333ea, #6b21a8);
+    border-color: #e9d5ff;
+    box-shadow:
+        0 0 10px #a855f7,
+        0 0 25px #9333ea99;
+    }
 </style>
 </head>
 
