@@ -1,4 +1,3 @@
-
 // MOBİL MENÜ
 const menuButton = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
@@ -20,6 +19,7 @@ if (menuButton && nav) {
     });
 }
 
+
 // ARAMA VE KATEGORİ SİSTEMİ
 const categories = document.querySelectorAll(".category");
 const searchInput = document.getElementById("searchInput");
@@ -40,6 +40,7 @@ function filterGames() {
         const category = card.dataset.category;
 
         const matchesSearch = name.includes(searchText);
+
         const matchesCategory =
             selectedCategory === "all" ||
             category === selectedCategory;
@@ -58,6 +59,7 @@ function filterGames() {
     }
 }
 
+
 // KATEGORİ BUTONLARI
 categories.forEach(button => {
     button.addEventListener("click", () => {
@@ -66,28 +68,37 @@ categories.forEach(button => {
         });
 
         button.classList.add("active");
-        selectedCategory = button.dataset.category;
+
+        selectedCategory = button.dataset.category || "all";
 
         filterGames();
     });
 });
+
 
 // ARAMA KUTUSU
 if (searchInput) {
     searchInput.addEventListener("input", filterGames);
 }
 
+
 // OYUN SAYFALARI
 const gamePages = {
     "fruit-merge": "games/fruit-merge.html",
-    "door-blox": "games/door-blox.html"
+    "door-blox": "games/door-blox.html",
+    "sky-ramp-fury": "games/sky-ramp-fury.html"
 };
 
+
+// OYUN AÇMA FONKSİYONU
 function openGame(game) {
     if (gamePages[game]) {
         window.location.href = gamePages[game];
+    } else {
+        console.error("Oyun bulunamadı:", game);
     }
 }
+
 
 // OYUN BUTONLARI
 document.querySelectorAll("[data-game]").forEach(button => {
@@ -95,3 +106,7 @@ document.querySelectorAll("[data-game]").forEach(button => {
         openGame(button.dataset.game);
     });
 });
+
+
+// SAYFA İLK AÇILDIĞINDA FİLTRELEME
+filterGames();
