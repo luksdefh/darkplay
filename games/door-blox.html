@@ -4,8 +4,10 @@
 <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1640082509442306"
      crossorigin="anonymous"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Door Blox | DarkPlay</title>
 
 <style>
@@ -45,6 +47,7 @@ main {
 h1 {
     text-align: center;
     margin: 0 0 25px;
+    font-size: 25px;
 }
 
 .back-link {
@@ -62,7 +65,8 @@ h1 {
     background: #a855f7;
 }
 
-/* Oyun alanı: 800x600 = 4:3 */
+/* 9:16 DİKEY OYUN ALANI */
+
 .game-container {
     width: 100%;
     max-width: 450px;
@@ -82,6 +86,41 @@ h1 {
     display: block;
 }
 
+/* OYUN BUTONLARI */
+
+.game-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px auto;
+}
+
+.game-buttons button {
+    padding: 12px 18px;
+    color: white;
+    background: #171323;
+    border: 1px solid #593477;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.game-buttons button:hover,
+.game-buttons button.active {
+    background: #7e22ce;
+    border-color: #c084fc;
+}
+
+#message {
+    text-align: center;
+    color: #c084fc;
+    min-height: 20px;
+    font-size: 13px;
+}
+
+/* TAM EKRAN */
+
 .game-container:fullscreen {
     width: 100%;
     height: 100%;
@@ -96,9 +135,15 @@ h1 {
     height: 100%;
 }
 
+/* MOBİL */
+
 @media (max-width: 500px) {
     main {
         width: 94%;
+    }
+
+    h1 {
+        font-size: 21px;
     }
 
     .game-container {
@@ -114,7 +159,7 @@ h1 {
         padding: 11px 12px;
         font-size: 12px;
     }
-    }
+}
 </style>
 </head>
 
@@ -127,6 +172,7 @@ h1 {
 </header>
 
 <main>
+
     <h1>Door Blox: 50 Doors Hotel Horror</h1>
 
     <a href="../index.html" class="back-link">
@@ -134,22 +180,38 @@ h1 {
     </a>
 
     <div class="game-container" id="gameFrame">
+
         <iframe
             src="https://html5.gamemonetize.co/opxam2anay47gssnt7qcz6pm2t4gsby6/"
             title="Door Blox 50 Doors Hotel Horror"
             allow="fullscreen; autoplay; gamepad"
             allowfullscreen>
         </iframe>
+
     </div>
 
     <div class="game-buttons">
-        <button id="likeBtn">👍 Beğen <span id="likeCount">0</span></button>
-        <button id="dislikeBtn">👎 Beğenme <span id="dislikeCount">0</span></button>
-        <button id="shareBtn">↗ Paylaş</button>
-        <button id="fullscreenBtn">⛶ Tam Ekran</button>
+
+        <button id="likeBtn">
+            👍 Beğen <span id="likeCount">0</span>
+        </button>
+
+        <button id="dislikeBtn">
+            👎 Beğenme <span id="dislikeCount">0</span>
+        </button>
+
+        <button id="shareBtn">
+            ↗ Paylaş
+        </button>
+
+        <button id="fullscreenBtn">
+            ⛶ Tam Ekran
+        </button>
+
     </div>
 
     <p id="message"></p>
+
 </main>
 
 <script>
@@ -163,6 +225,8 @@ const dislikeCount = document.getElementById("dislikeCount");
 const message = document.getElementById("message");
 const gameFrame = document.getElementById("gameFrame");
 
+// BEĞEN
+
 likeBtn.addEventListener("click", () => {
     liked = !liked;
 
@@ -174,6 +238,8 @@ likeBtn.addEventListener("click", () => {
     likeCount.textContent = liked ? "1" : "0";
     dislikeCount.textContent = disliked ? "1" : "0";
 });
+
+// BEĞENME
 
 dislikeBtn.addEventListener("click", () => {
     disliked = !disliked;
@@ -187,7 +253,10 @@ dislikeBtn.addEventListener("click", () => {
     dislikeCount.textContent = disliked ? "1" : "0";
 });
 
+// PAYLAŞ
+
 document.getElementById("shareBtn").addEventListener("click", async () => {
+
     const shareData = {
         title: "Door Blox | DarkPlay",
         text: "DarkPlay'de Door Blox oyununu oyna!",
@@ -206,7 +275,10 @@ document.getElementById("shareBtn").addEventListener("click", async () => {
     }
 });
 
+// TAM EKRAN
+
 document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+
     try {
         if (!document.fullscreenElement) {
             await gameFrame.requestFullscreen();
@@ -216,6 +288,7 @@ document.getElementById("fullscreenBtn").addEventListener("click", async () => {
     } catch (error) {
         message.textContent = "Tam ekran bu tarayıcıda desteklenmiyor.";
     }
+
 });
 </script>
 
