@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1640082509442306"
+     crossorigin="anonymous"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080810">
+
+    <title>Sky Ramp Fury | DarkPlay</title>
+
+    <meta name="description" content="Sky Ramp Fury oyununu DarkPlay'de ücretsiz oyna! Gökyüzündeki dev rampalarda araba akrobasileri yap, NOS kullan ve 16 bölümü tamamla.">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080810;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px 7%;
+    border-bottom: 1px solid #292338;
+    background: #080810;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #a855f7;
+    text-shadow: 0 0 12px #a855f7;
+}
+
+main {
+    width: 92%;
+    max-width: 1000px;
+    margin: 35px auto 60px;
+}
+
+h1 {
+    text-align: center;
+    margin: 0 0 25px;
+    font-size: 27px;
+    text-shadow: 0 0 15px #a855f755;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 11px 17px;
+    color: white;
+    background: #171323;
+    border: 1px solid #593477;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    background: #7e22ce;
+    border-color: #c084fc;
+    box-shadow: 0 0 15px #a855f766;
+}
+
+/* OYUN ALANI */
+
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 4 / 3;
+    margin: auto;
+    overflow: hidden;
+    border: 2px solid #a855f7;
+    border-radius: 12px;
+    box-shadow:
+        0 0 12px #a855f7,
+        0 0 30px #a855f744;
+    background: #000;
+}
+
+.game-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* BUTONLAR */
+
+.game-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px auto;
+}
+
+.game-buttons button {
+    padding: 12px 18px;
+    color: #fff;
+    background: linear-gradient(145deg, #211431, #130d20);
+    border: 1px solid #9333ea;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow:
+        0 0 7px #9333ea55,
+        inset 0 0 7px #9333ea22;
+}
+
+.game-buttons button:hover {
+    background: #7e22ce;
+    border-color: #c084fc;
+    box-shadow:
+        0 0 10px #a855f7,
+        0 0 22px #9333ea88;
+    transform: translateY(-2px);
+}
+
+.game-buttons button.active {
+    background: linear-gradient(145deg, #9333ea, #6b21a8);
+    border-color: #e9d5ff;
+    box-shadow:
+        0 0 10px #a855f7,
+        0 0 25px #9333ea99;
+}
+
+#message {
+    text-align: center;
+    color: #c084fc;
+    min-height: 20px;
+    font-size: 13px;
+}
+
+/* KONTROLLER */
+
+.info-box {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 22px;
+    background: #110d1b;
+    border: 1px solid #593477;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #9333ea22;
+}
+
+.info-box h2 {
+    margin-top: 0;
+    color: #c084fc;
+    font-size: 20px;
+}
+
+.info-box p {
+    color: #c5bdd3;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.control-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 13px;
+    background: #1b1428;
+    border: 1px solid #38234f;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.control-key {
+    color: #d8b4fe;
+    font-weight: bold;
+}
+
+/* TAM EKRAN */
+
+.game-container:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.game-container:fullscreen iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* MOBİL */
+
+@media (max-width: 600px) {
+    main {
+        width: 94%;
+        margin-top: 25px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .game-container {
+        width: 100%;
+    }
+
+    .game-buttons {
+        gap: 8px;
+    }
+
+    .game-buttons button {
+        padding: 11px 12px;
+        font-size: 12px;
+    }
+
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-box {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">
+        DARK<span>PLAY</span>
+    </a>
+</header>
+
+<main>
+
+    <h1>Sky Ramp Fury</h1>
+
+    <a href="../index.html" class="back-link">
+        ← Ana Sayfaya Dön
+    </a>
+
+    <!-- OYUN -->
+
+    <div class="game-container" id="gameFrame">
+
+        <iframe
+            src="https://html5.gamemonetize.co/v5glv774jxnl6vbx1fcbx01uip0u4ir8/"
+            title="Sky Ramp Fury"
+            allow="fullscreen; autoplay; gamepad"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+    <!-- BUTONLAR -->
+
+    <div class="game-buttons">
+
+        <button id="likeBtn">
+            👍 Beğen <span id="likeCount">0</span>
+        </button>
+
+        <button id="dislikeBtn">
+            👎 Beğenme <span id="dislikeCount">0</span>
+        </button>
+
+        <button id="shareBtn">
+            ↗ Paylaş
+        </button>
+
+        <button id="fullscreenBtn">
+            ⛶ Tam Ekran
+        </button>
+
+    </div>
+
+    <p id="message"></p>
+
+    <!-- OYUN HAKKINDA -->
+
+    <section class="info-box">
+
+        <h2>🏎️ Sky Ramp Fury Hakkında</h2>
+
+        <p>
+            Sky Ramp Fury'de gökyüzünün üzerindeki dev rampalarda
+            heyecan verici araba akrobasi hareketleri yap!
+            Beş farklı araba arasından seçim yap, aracını özelleştir,
+            NOS kullan ve 16 zorlu bölümü tamamla.
+        </p>
+
+        <p>
+            Kontrol noktaları sayesinde düştüğünde kaldığın yerden
+            devam edebilir, yıldızlar ve coinler toplayarak
+            rampaların şampiyonu olabilirsin.
+        </p>
+
+    </section>
+
+    <!-- KONTROLLER -->
+
+    <section class="info-box">
+
+        <h2>🎮 Oyun Kontrolleri</h2>
+
+        <div class="controls-grid">
+
+            <div class="control-item">
+                <span>Hızlan</span>
+                <span class="control-key">W / ↑</span>
+            </div>
+
+            <div class="control-item">
+                <span>Fren / Geri Git</span>
+                <span class="control-key">S / ↓</span>
+            </div>
+
+            <div class="control-item">
+                <span>Sola Dön</span>
+                <span class="control-key">A / ←</span>
+            </div>
+
+            <div class="control-item">
+                <span>Sağa Dön</span>
+                <span class="control-key">D / →</span>
+            </div>
+
+            <div class="control-item">
+                <span>NOS Hızlandırma</span>
+                <span class="control-key">SHIFT</span>
+            </div>
+
+            <div class="control-item">
+                <span>El Freni</span>
+                <span class="control-key">SPACE</span>
+            </div>
+
+            <div class="control-item">
+                <span>Kontrol Noktasına Dön</span>
+                <span class="control-key">R</span>
+            </div>
+
+            <div class="control-item">
+                <span>Duraklat</span>
+                <span class="control-key">P</span>
+            </div>
+
+        </div>
+
+        <p>
+            Mobil cihazlarda oyunun desteklediği dokunmatik
+            kontrolleri kullanabilirsin.
+        </p>
+
+    </section>
+
+</main>
+
+<script>
+
+// BEĞENME SİSTEMİ
+// Bu sürümde oylar yalnızca geçici olarak sayılır.
+
+let liked = false;
+let disliked = false;
+
+const likeBtn = document.getElementById("likeBtn");
+const dislikeBtn = document.getElementById("dislikeBtn");
+
+const likeCount = document.getElementById("likeCount");
+const dislikeCount = document.getElementById("dislikeCount");
+
+const message = document.getElementById("message");
+const gameFrame = document.getElementById("gameFrame");
+
+likeBtn.addEventListener("click", () => {
+
+    liked = !liked;
+
+    if (liked) {
+        disliked = false;
+    }
+
+    likeBtn.classList.toggle("active", liked);
+    dislikeBtn.classList.toggle("active", disliked);
+
+    likeCount.textContent = liked ? "1" : "0";
+    dislikeCount.textContent = disliked ? "1" : "0";
+
+});
+
+dislikeBtn.addEventListener("click", () => {
+
+    disliked = !disliked;
+
+    if (disliked) {
+        liked = false;
+    }
+
+    likeBtn.classList.toggle("active", liked);
+    dislikeBtn.classList.toggle("active", disliked);
+
+    likeCount.textContent = liked ? "1" : "0";
+    dislikeCount.textContent = disliked ? "1" : "0";
+
+});
+
+// PAYLAŞ
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+
+    const shareData = {
+        title: "Sky Ramp Fury | DarkPlay",
+        text: "DarkPlay'de Sky Ramp Fury oyununu oyna!",
+        url: window.location.href
+    };
+
+    try {
+
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else {
+            await navigator.clipboard.writeText(window.location.href);
+            message.textContent = "Oyun bağlantısı kopyalandı!";
+        }
+
+    } catch (error) {
+
+        message.textContent = "Paylaşım tamamlanamadı.";
+
+    }
+
+});
+
+// TAM EKRAN
+
+document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+
+    try {
+
+        if (!document.fullscreenElement) {
+            await gameFrame.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+
+    } catch (error) {
+
+        message.textContent = "Tam ekran bu tarayıcıda desteklenmiyor.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
