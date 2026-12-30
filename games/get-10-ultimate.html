@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080810">
 
-    <title>Get 10 Ultimate | DarkPlay</title>
-
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1640082509442306"
-        crossorigin="anonymous"></script>
+         crossorigin="anonymous"></script>
+
+    <title>Get 10 Ultimate | DarkPlay</title>
 
     <style>
         * {
@@ -26,19 +26,19 @@
 
         header {
             height: 70px;
-            padding: 0 6%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid #ffffff12;
+            padding: 0 7%;
             background: #0d0b16;
+            border-bottom: 1px solid #292039;
         }
 
         .logo {
-            color: #fff;
-            text-decoration: none;
-            font-size: 23px;
+            font-size: 25px;
             font-weight: 900;
+            color: white;
+            text-decoration: none;
             letter-spacing: 1px;
         }
 
@@ -47,26 +47,24 @@
         }
 
         .back-button {
-            color: #fff;
+            color: #d8b4fe;
             text-decoration: none;
-            padding: 10px 17px;
             border: 1px solid #9333ea;
+            padding: 9px 16px;
             border-radius: 8px;
-            background: #211431;
-            font-size: 13px;
-            font-weight: bold;
             transition: .2s;
         }
 
         .back-button:hover {
             background: #7e22ce;
+            color: white;
             box-shadow: 0 0 15px #9333ea88;
         }
 
         main {
-            width: 94%;
-            max-width: 1000px;
-            margin: 30px auto;
+            width: 92%;
+            max-width: 950px;
+            margin: 35px auto;
         }
 
         .game-heading {
@@ -74,7 +72,7 @@
         }
 
         .game-heading h1 {
-            font-size: 27px;
+            font-size: 28px;
             margin-bottom: 8px;
         }
 
@@ -83,104 +81,107 @@
             font-size: 14px;
         }
 
-        .game-wrapper {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            padding: 15px;
-            background: #110d1c;
-            border: 1px solid #9333ea55;
-            border-radius: 14px;
-            box-shadow: 0 0 25px #9333ea18;
-        }
-
         .game-frame {
             width: 100%;
             max-width: 600px;
+            margin: 0 auto;
             aspect-ratio: 3 / 4;
             background: #000;
-            border-radius: 8px;
+            border: 1px solid #9333ea;
+            border-radius: 12px;
             overflow: hidden;
+            box-shadow: 0 0 15px #9333ea44;
         }
 
-        iframe {
+        .game-frame iframe {
             width: 100%;
             height: 100%;
             border: none;
             display: block;
         }
 
+        .game-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 22px 0 35px;
+        }
+
+        .game-buttons button {
+            padding: 12px 18px;
+            color: #fff;
+            background: linear-gradient(145deg, #211431, #130d20);
+            border: 1px solid #9333ea;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s ease;
+            box-shadow: 0 0 7px #9333ea55,
+                        inset 0 0 7px #9333ea22;
+        }
+
+        .game-buttons button:hover {
+            background: #7e22ce;
+            border-color: #c084fc;
+            box-shadow: 0 0 10px #a855f7,
+                        0 0 22px #9333ea88;
+            transform: translateY(-2px);
+        }
+
+        .game-buttons button.active {
+            background: linear-gradient(145deg, #9333ea, #6b21a8);
+            border-color: #e9d5ff;
+            box-shadow: 0 0 10px #a855f7,
+                        0 0 25px #9333ea99;
+        }
+
         .game-info {
-            margin-top: 25px;
-            padding: 22px;
-            background: #110d1c;
-            border: 1px solid #9333ea44;
+            background: #100d19;
+            border: 1px solid #30213f;
             border-radius: 12px;
+            padding: 22px;
+            margin-top: 20px;
         }
 
         .game-info h2 {
-            font-size: 19px;
-            margin-bottom: 12px;
             color: #c084fc;
+            font-size: 20px;
+            margin-bottom: 12px;
         }
 
         .game-info p {
             color: #bbb;
-            font-size: 14px;
             line-height: 1.7;
-        }
-
-        .game-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        .game-tags span {
-            background: #211431;
-            border: 1px solid #9333ea66;
-            padding: 7px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            color: #d8b4fe;
+            font-size: 14px;
         }
 
         footer {
             text-align: center;
-            padding: 25px 10px;
-            margin-top: 35px;
-            border-top: 1px solid #ffffff12;
+            padding: 25px;
             color: #777;
-            font-size: 12px;
+            border-top: 1px solid #292039;
+            margin-top: 50px;
+            font-size: 13px;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 500px) {
             header {
-                height: 60px;
                 padding: 0 4%;
-            }
-
-            .logo {
-                font-size: 20px;
-            }
-
-            main {
-                width: 96%;
-                margin: 20px auto;
             }
 
             .game-heading h1 {
                 font-size: 23px;
             }
 
-            .game-wrapper {
-                padding: 5px;
-                border-radius: 9px;
+            .game-buttons {
+                gap: 8px;
             }
 
-            .game-frame {
-                border-radius: 5px;
+            .game-buttons button {
+                padding: 11px 12px;
+                font-size: 13px;
             }
         }
     </style>
@@ -189,56 +190,151 @@
 <body>
 
     <header>
-        <a href="../index.html" class="logo">
-            DARK<span>PLAY</span>
-        </a>
-
-        <a href="../index.html" class="back-button">
-            ← GERİ DÖN
-        </a>
+        <a href="../index.html" class="logo">DARK<span>PLAY</span></a>
+        <a href="../index.html" class="back-button">← Geri Dön</a>
     </header>
 
     <main>
 
-        <section class="game-heading">
+        <div class="game-heading">
             <h1>Get 10 Ultimate</h1>
-            <p>Sayılara meydan oku ve 10'a ulaş!</p>
-        </section>
+            <p>Sayıları birleştir, hedefe ulaş ve zekanı test et!</p>
+        </div>
 
-        <section class="game-wrapper">
-            <div class="game-frame">
-                <iframe
-                    src="https://html5.gamemonetize.co/1w2jh22jh48m5xcjpauwzyufourm81t9/"
-                    title="Get 10 Ultimate"
-                    allow="autoplay; fullscreen; gamepad"
-                    allowfullscreen>
-                </iframe>
-            </div>
-        </section>
+        <div class="game-frame" id="gameFrame">
+            <iframe
+                id="gameIframe"
+                src="https://html5.gamemonetize.co/1w2jh22jh48m5xcjpauwzyufourm81t9/"
+                title="Get 10 Ultimate"
+                allow="fullscreen; autoplay"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="game-buttons">
+
+            <button id="likeButton" onclick="vote('like')">
+                👍 Beğen <span id="likeCount">0</span>
+            </button>
+
+            <button id="dislikeButton" onclick="vote('dislike')">
+                👎 Beğenme <span id="dislikeCount">0</span>
+            </button>
+
+            <button onclick="shareGame()">
+                ↗ Paylaş
+            </button>
+
+            <button onclick="fullscreenGame()">
+                ⛶ Tam Ekran
+            </button>
+
+        </div>
 
         <section class="game-info">
             <h2>Oyun Hakkında</h2>
-
             <p>
-                Get 10 Ultimate, sayıları birleştirerek daha yüksek
-                değerlere ulaşmaya çalıştığın eğlenceli bir bulmaca
-                oyunudur. Aynı sayıları birleştir, stratejini geliştir
-                ve hedef olan 10 sayısına ulaş!
+                Get 10 Ultimate, sayılarla oynadığın bir bulmaca oyunudur.
+                Hedefe ulaşmak için oyun içindeki sayı birleştirme
+                mekaniklerini kullan. Dikkatini topla ve en iyi sonucunu
+                elde etmeye çalış!
             </p>
-
-            <div class="game-tags">
-                <span>🧠 ZEKA</span>
-                <span>🎮 BULMACA</span>
-                <span>📱 MOBİL</span>
-                <span>💻 PC</span>
-            </div>
         </section>
 
     </main>
 
     <footer>
-        © 2026 DarkPlay. Play Beyond.
+        © 2026 DarkPlay | Play Beyond
     </footer>
+
+    <script>
+        // BEĞENME VE BEĞENMEME
+        let currentVote = null;
+
+        let likeCount = 0;
+        let dislikeCount = 0;
+
+        function vote(type) {
+            const likeButton = document.getElementById("likeButton");
+            const dislikeButton = document.getElementById("dislikeButton");
+
+            if (currentVote === type) {
+                currentVote = null;
+
+                if (type === "like") {
+                    likeCount--;
+                } else {
+                    dislikeCount--;
+                }
+            } else {
+                if (currentVote === "like") {
+                    likeCount--;
+                }
+
+                if (currentVote === "dislike") {
+                    dislikeCount--;
+                }
+
+                currentVote = type;
+
+                if (type === "like") {
+                    likeCount++;
+                } else {
+                    dislikeCount++;
+                }
+            }
+
+            document.getElementById("likeCount").textContent = likeCount;
+            document.getElementById("dislikeCount").textContent = dislikeCount;
+
+            likeButton.classList.toggle("active", currentVote === "like");
+            dislikeButton.classList.toggle("active", currentVote === "dislike");
+        }
+
+        // PAYLAŞ
+        async function shareGame() {
+            const shareData = {
+                title: "Get 10 Ultimate | DarkPlay",
+                text: "DarkPlay'de Get 10 Ultimate oyununu oyna!",
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        copyGameLink();
+                    }
+                }
+            } else {
+                copyGameLink();
+            }
+        }
+
+        function copyGameLink() {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(window.location.href)
+                    .then(() => alert("Oyun bağlantısı kopyalandı!"))
+                    .catch(() => alert("Bağlantı: " + window.location.href));
+            } else {
+                alert("Oyun bağlantısı: " + window.location.href);
+            }
+        }
+
+        // TAM EKRAN
+        function fullscreenGame() {
+            const gameFrame = document.getElementById("gameFrame");
+
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else if (gameFrame.requestFullscreen) {
+                gameFrame.requestFullscreen();
+            } else if (gameFrame.webkitRequestFullscreen) {
+                gameFrame.webkitRequestFullscreen();
+            }
+        }
+    </script>
 
 </body>
 </html>
