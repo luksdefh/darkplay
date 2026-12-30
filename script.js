@@ -86,7 +86,8 @@ if (searchInput) {
 const gamePages = {
     "fruit-merge": "games/fruit-merge.html",
     "door-blox": "games/door-blox.html",
-    "sky-ramp-fury": "games/sky-ramp-fury.html"
+    "sky-ramp-fury": "games/sky-ramp-fury.html",
+    "get-10-ultimate": "games/get-10-ultimate.html"
 };
 
 
